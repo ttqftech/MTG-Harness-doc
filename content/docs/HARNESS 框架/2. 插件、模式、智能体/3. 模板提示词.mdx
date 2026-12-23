@@ -1,0 +1,125 @@
+---
+title: 模板提示词
+---
+插件中所定义的 .md 文件并非原样交给 LLM。而是会被解析为一个模板，用于生成最终的提示词。
+MindTheGap-Harness 内置了一个简单的模板语法解析器，将会在读取提示词时，动态注入当前作用域的变量，替换模板中的占位符。
+> 经调查，发现 WorkBuddy 也有类似机制😝。但 WorkBuddy 的 harness 逻辑更多是做在了代码逻辑内，在 md 文件中并不会像在 MindTheGap-Harness 中看到特别多的占位符
+
+## 一个例子就看懂
+
+```markdown
+用户指定的工作目录：`{{runningDir}}`。若需读写文件，请以此目录为基准。
+临时目录：`{{workspaceDir}}`。若需写临时脚本、在不干扰用户文件的情况下写入工作成果，请使用此目录。
+
+本次会话开始于 {{fixedState.time}}。
+```
+当中的 `{{runningDir}}`、`{{workspaceDir}}`、`{{fixedState.time}}` 都会在运行时被替换为实际的值。
+
+## 变量
+
+### A. 稳定型变量
+
+这类变量通常建议放在头部系统提示词，作为任务开始时的状态参考和最高指令。
+
+| 变量 | 描述 | 具体描述 |
+| --- | --- | --- |
+| `{{agentId}}` `{{agentName}}` `{{agentInstanceId}}` | 本实例是谁 | 智能体的 ID、名称、实例 ID。只要中途不切换模式，终身固定 |
+| `{{modeId}}` `{{modeName}}` `{{depth}}` `{{maxDepth}}` | 所处模式与层级 | 模式的 ID、名称、当前深度、最大委托深度深度。只要中途不切换模式，终身固定 |
+| `{{isRoot}}` `{{isSubAgent}}` `{{parentAgentInstanceId}}` | 树上位置 | 是否为根智能体、是否为子智能体、父智能体实例 ID |
+| `{{platform}}` `{{shell}}` | 操作系统与 shell 名称 | 操作系统与 shell 名称 |
+| `{{runningDir}}` `{{workspaceDir}}` `{{tmpDir}}` `{{docsDir}}` | 工作目录 | 工作目录 / 临时工作空间 / 建议的临时目录和文档目录 |
+| `{{conversationDir}}` `{{mtgBinaryDir}}` | 用于 debug 自己的目录 | 内务区（会话目录缺省时为空串） / MTG 安装目录 |
+| `{{safety}}` `{{safetyShellReview}}` `{{readOnly}}` | 工具安全 | 工具安全档位 / 是否逐条审核 shell / 是否只读档 |
+| `{{basePrompt}}` | 基座提示词 | 基座提示词本身（渲染基座时先置空，不会自引用） |
+| `{{agentsMd}}` `{{hasAgentsMd}}` | 工作目录 AGENTS.md | 工作目录 AGENTS.md 原文 / 是否取到 |
+| `{{parentPrompt}}` `{{hasParentPrompt}}` | 被委托的任务 | 父 Agent 下发的任务 / 是否取到（子实例才有） |
+| `{{tools}}` `{{hasTools}}` `{{hasTool}}` | 工具（一般不需要出现在提示词中） | 工具清单 / 有没有工具 / `{{hasTool.delegate}}` 这类单个工具开关 |
+| `{{delegatableAgents}}` `{{canDelegate}}` `{{depthExhausted}}` | 委托 | 可委托给谁 / 是否能委托 / 委托深度是否用尽 |
+| `{{mcpSection}}` `{{hasMcp}}` | MCP 外部工具说明 | MCP 外部工具说明 / 是否取到 |
+| `{{skills}}` `{{hasSkills}}` | skills 清单 | 已启用 skill 清单，每项只有 id / name / label / description（正文由 use_skill 按需读取） |
+
+### B. 易变型变量
+
+这类变量通常建议放在尾部提示词中，作为一个提醒信息，每轮动态变化。
+*尾部提示词是每轮动态插入的，不会驻留在消息列表中无限叠加*
+
+| 变量 | 描述 | 具体描述 |
+| --- | --- | --- |
+| `{{todoList}}` `{{hasTodoList}}` `{{todoListEnabled}}` | 待办清单 | 待办清单 / 是否为空 / 该模式是否启用待办 |
+| `{{children}}` `{{hasChildren}}` `{{unfinished}}` `{{hasUnfinished}}` | 子实例 | 子实例名册 | 子实例名册 / 尚未完成的子实例 |
+| `{{backgroundTasks}}` `{{hasBackgroundTasks}}` `{{runningBackgroundTasks}}` `{{hasRunningBackgroundTasks}}` `{{endedBackgroundTasks}}` `{{hasEndedBackgroundTasks}}` | 后台任务 | 后台任务 / 是否有后台任务 / 运行中的后台任务 / 是否有运行中的后台任务 / 已结束的后台任务 / 是否有已结束的后台任务 |
+| `{{maxRounds}} {{rounds}} {{roundsRemaining}}` | 轮数 | 轮数上限 / 已跑轮数 / 剩余轮数 |
+| `{{roundsWarn1}} … {{roundsWarnN}}` | 剩余轮数警告 | 剩余轮数警告电平，互斥，只亮最高一档 |
+| `{{ctxUsage}} {{ctxUsagePercent}} {{ctxRemaining}} {{ctxRemainingPercent}}` | 上下文用量与剩余量 | 上下文用量与剩余量（0~1 / 0~100） |
+| `{{ctxWarn1}} … {{ctxWarnN}}` | 剩余上下文警告 | 剩余上下文警告电平，互斥；用量未知时全灭 |
+| `{{time}}` | 时间 | 当前时间（ISO 8601 UTC） |
+| `{{recentConversations}}` `{{hasRecentConversations}}` `{{recentConversationsNote}}` `{{hasRecentConversationsNote}}` | 近期会话 | 近期会话概览：顶层是文件夹 / 讨论组容器（kind / kindLabel / id / title / date），children 是它的二级会话（id / title / description / label / date）；date 为 ISO 8601；不含本会话与子会话。Note 两只是「列表被裁剪」时的一句话（如「只列了最近的 30 条会话」），没裁剪时为空串 / 假 |
+
+### C. 特殊语法
+
+- `{{fixedState.任意变量}}`：使用定格的变量。将根据这条消息所在位置生成那一刻的值，随后永不变化（上下文压缩将刷新值）。适用于 time、recentConversations 等容易变的值，锁定以保证 KV Cache 复用
+- `{{#if x}}内容{{/if}}`：若 x 为真则渲染内容，否则渲染为空字符串
+- `{{#each x}}内容：{{someKey}}；{{/each}}`：若 x 是数组，则渲染数组里的每个元素。内部可使用循环内的键名
+- `{{#if stateChanged.x}}`：x 只在跟上轮不同时为真，据此可进行边缘触发
+
+## 提示词
+
+提示词具有二级回退机制，也就是说，你可以在智能体中定义智能体独有的提示词，也可以不定义（不定义此文件），而是在模式中定义各个智能体通用的提示词。
+
+- `initPrompt.md`、`tailPrompt.md`：头部系统提示词、尾部系统提示词。头部系统提示词通常是任务开始时的状态参考和最高指令；而尾部提示词则是每轮动态插入到尾部的系统消息，不会驻留在消息列表中无限叠加。建议将固定不动的值至于头部，而将动态变化的值至于尾部，以保 KV Cache。当尾部消息渲染出来是空串，或者只包含换行、空格等空白字符，将不会插入尾部消息。
+```
+你是 MindTheGap Harness 中的 AI 助手。你的职责是通用助手，帮助回答用户问题、完成用户需求……
+```
+```
+{{#if ctxWarn1}}
+<system_reminder>当前会话上下文使用量：{{ ctxUsagePercent }}%。请合理规划任务。若预算充裕，可无视此提醒。</system_reminder>
+{{/if}}
+```
+
+- `compress.md`、`compressResult.md`：压缩提示词、压缩结果提示词。当执行上下文压缩时，MindTheGap 将会以用户的身份向 LLM 发起压缩请求，你需要在 `compress.md` 中指导 LLM 应当输出些什么消息。压缩完成后，下次消息的开头将会变成 `compressResult.md` 所示的内容，你应当在里面使用变量 `{{compressResult}}` 来获取压缩的结果，将其回填到提示词中。
+```
+你是 MindTheGap Harness 的上下文压缩器。你负责产出所有中间消息的交接说明。……
+```
+```
+<system_reminder>该会话此前的上下文已被压缩，下面是系统为你保留的交接说明。请把它当作**已知事实**继续做尚未完成的部分。不要复述这份说明，不要问「是否需要我继续」，不要重新做已经完成并验证过的改动，不要因为看不到历史就声称没有做过。工作目录、可用工具与当前状态以最新的系统提示为准。</system_reminder>
+<compresse_result>
+{{compressResult}}
+</compresse_result>
+```
+
+- `summarizeSystem.md`、`summarizeUser.md`：总结辅助 LLM 所使用的提示词、总结用户提示词。这份模板是二选一的——当你在运行参数中指定使用系统提示词时，则会 `summarizeSystem.md` 替换系统提示词；当你在运行参数中指定使用用户提示词时，则会假装是用户自己发起的总结需求，在消息尾部中插入一条 `summarizeUser.md`。总结请求内部已指定 structured output，因此各参数均有内部 description 给模型作为用法参考，但通常来说仍需额外的提示词进行提醒。
+```
+你是会话回顾与长期记忆整理器。
+你将看到用户的首句以及后续发言（如果有）……
+```
+```
+回顾一下，我们这场讨论都说了些什么内容？
+请根据这场讨论的实际情况，输出以下字段……
+```
+
+- `reflection.md` ：反思提示词。模型完成任务后，根据模式配置参数，系统将会要求智能体进行 n 次反思，查漏补缺。系统将会额外进行一次 LLM 调用，使用 `reflection.md` 提示，你需要在 `reflection.md` 中指导 LLM 应当怎样输出些什么消息，将其回填到提示词中，这条消息将会供智能体进行后续 agentLoop。
+```
+你是系统复查员。只依据下面这一问一答，判断助手是否真的完成了用户的请求。
+```
+
+- `sendMemory.md`：记忆找回提示词。当系统匹配到合适记忆时，将会时不时在消息中插入一条消息找回提醒。你需要在 `sendMemory.md` 中使用 `{{#each memories}}` 取记忆，并指导模型应该如何看待这些条目。
+```
+系统已找到过往会话中的相关记忆：
+这条消息不是为了中断或改变你正在进行的工作……
+```
+
+- `thunder.md`：“雷霆大思考”打断提示词。当系统发现 LLM 发生了循环输出（单条消息循环输出 / 跨消息重复打转）时，将会打断它，插入这条提醒，然后继续 agentLoop。你应当在这条消息中提醒模型发生了什么。对于打转情况较为严重的模型，还建议你在提示词中插入动态变量，以避免这条消息本身也成为打转的一环。
+```
+检测到你正在输出无意义重复内容，已打断。……
+```
+
+- `askConversation.md`：询问会话提示词。若您配置了 LLM 可以看到近期会话，LLM 判断需要从某个过往会话中查询消息时，将会以 `askConversation.md` 作为提示词发起一次 LLM 调用。你应当在该文件内使用 `{{question}}` 来作为 LLM 提问的占位符。
+```
+{{question}}
+（请只回答我的问题，不要调用工具，也不要开始新一轮工作。）……
+```
+
+- `trimNote.md`：用于放在 Copilot 消息列表的顶部（系统提示词之下），用于提醒此前的消息已被裁剪。
+```
+（说明：为了让对话能一直进行下去，更早的内容已经被裁剪掉了，你看到的只是最近的一段。）
+```

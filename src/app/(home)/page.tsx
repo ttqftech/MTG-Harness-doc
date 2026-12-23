@@ -1,16 +1,23 @@
+'use client'
+
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 export default function HomePage() {
+  useEffect(() => {
+    setTimeout(() => {
+      console.log('跳转到文档首页');
+      window.location.href = '/docs';
+    }, 0);
+  }, []);
   return (
     <div className="flex flex-col justify-center text-center flex-1">
-      <h1 className="text-2xl font-bold mb-4">Hello World</h1>
-      <p>
-        You can open{' '}
+      <h1 className="text-2xl font-bold mb-4">
+        正在跳转到
         <Link href="/docs" className="font-medium underline">
-          /docs
-        </Link>{' '}
-        and see the documentation.
-      </p>
+          文档首页
+        </Link>
+      </h1>
     </div>
   );
 }

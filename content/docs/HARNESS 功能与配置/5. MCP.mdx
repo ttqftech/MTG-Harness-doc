@@ -1,0 +1,18 @@
+---
+title: MCP
+---
+MindTheGap-Harness 支持行业标准 MCP 的调用（stdio、http），并内置了示例 MCP 服务器。
+
+不同于某些大厂设计的 MCP 机制，他们只开放部分功能——比如仅支持 HTTPS、仅支持从市场上安装 MCP；
+本 harness 没有这些商业化的东西。能开放给你们用的就开放给你们用。
+
+> MindTheGap-Harness 是一个崇尚自由的 harness👍
+
+![MCP 设置页](</images/MCP 设置页.png> "MCP 设置页")
+
+当 MCP 服务器返回了工具列表，且模式配置中开启了 MCP 工具，那么 MCP 将会以 `mcp__<服务器>__<工具名>` 的工具形式出现。
+
+## HTTP 服务器自持有进程
+
+当您的 MCP 服务器是以 HTTP 形式进行传输时，还可指定 MindTheGap-Harness 为其保活——开启“由本应用启动进程”开关，则 MindTheGap-Harness 会在该 MCP 无法连通时，为您启动这个进程。
+*MindTheGap-Harness 结束运行时，该进程会被一起结束。*

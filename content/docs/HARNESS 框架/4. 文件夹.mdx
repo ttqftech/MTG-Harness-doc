@@ -1,0 +1,39 @@
+---
+title: 文件夹/目录、存储结构
+---
+> “文件夹”与“目录”在此指的是相同的概念。
+
+## 会话的文件夹机制
+
+与其他 harness 相同，您可以给每个会话分配一个工作目录。指定文件夹后：
+
+1. 提示词中会提示 Agent 应该在此目录中工作。
+2. 模型调用 shell 工具，pwd 会指向该目录。（若不指定工作目录，pwd 的指向是会话临时空间 `conversationDir/workspace`）
+3. 会为该目录分配一个专属的 copilot 小助手。*（copilot 与目录一对一，若目录已存在，copilot 会复用）*
+3. 在界面上，左侧边栏的任务会以目录进行分类。*实际的会话目录存储是平行的，目录只是会话属性中的一个字段*
+4. 讨论组中的成员也可以指定目录。但他们在侧边栏的位置会固定出现在讨论组中，而不是目录分类中。
+5. MindTheGap-Harness 会旁路扫描目录中的 git 信息，供前端展示（暂无其他用途）。git 信息将在所有会话之间同步。
+6. **为会话指定工作目录后，可以随时改变工作目录！** 由于 MindTheGap 不像其他 harness 一样具有似乎无用的索引功能，迁移会话所属的文件夹毫无顾虑。
+
+## 存储结构概览
+
+> ✍️ 该部分内容由 GLM-5.1 输出
+```
+~/.mindthegap-harness/
+  settings.json                      # 全局设置（本文件唯一真相）
+  groups.json                        # 讨论组关系（本文件唯一真相）
+  usage.jsonl / usage.jsonl.1        # 用量账本（llm/usage.ts 自管，路径由本文件导出）
+  memories.json                      # 全局跨文件夹记忆库（memory/store.ts 自管，路径由本文件导出）
+  storage-migration.json             # 启动迁移标记（本文件自管）；仅存量兼容用，v4 数据铺开后会去掉
+  media-cache/                       # 空白会话的预览产物 / 素材缓存（media/attachments.ts 自管）
+  plugins/                           # 用户插件（plugins/loader.ts 扫描）
+  skills/                            # 用户 skill（skills/loader.ts 扫描）
+  rag/                               # gaprag 知识库（内置 MCP 子进程自管）
+  conversations/<conversationId>/    # 一个会话一个文件夹
+    ctx.json                         # ①+②（唯一真相）
+    meta.json                        # ①（列表专用的物化索引）
+    requestLog.jsonl                 # LLM 层账本（诊断日志，可删）；超限轮转为 requestLog.1.jsonl
+    attachments/                     # 媒体附件（原图 + 产物 + 侧车），按需创建
+    workspace/                       # 模型的临时作业区，模型可以随便写的地方
+  copilots/<conversationId>/         # copilot 会话，结构与上面完全一致，只是换个根目录
+```

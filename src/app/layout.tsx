@@ -1,4 +1,5 @@
 import { Inter } from 'next/font/google';
+import { ThemeProvider } from 'next-themes';
 import { Provider } from '@/components/provider';
 import './global.css';
 
@@ -10,7 +11,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="zh" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-        <Provider>{children}</Provider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Provider>{children}</Provider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,0 +1,27 @@
+---
+title: 待办清单
+---
+| 工具 | 用途 | 级别 |
+|---|---|---|
+| `todo_list_read` | 读取当前待办清单全文 | `read` |
+| `todo_list_write` | 添加或更新条目（`op: add` / `update`） | `read` |
+
+> 本部分内容 75% 由 Hy4 flash 写作
+
+待办清单用于给 Agent 拆解和跟踪复杂任务，同时实时显示在右侧栏，用户随时能看到做到哪一步了。
+
+![待办与后台_运行中](/images/待办与后台_运行中.png "待办清单")
+
+## 数据形态
+
+清单的数据格式是编码进 `AgentCtx.todoList` 的一段 Markdown 风格纯文本：
+
+```text
+0. [~] 修复登录页样式
+  > 需要兼容深色模式，验收标准是截图一致
+1. [ ] 补充单元测试
+```
+
+## 提示词里的位置
+
+清单通过 `{{ todoList }}` 注入提示词，配合 `{{#if hasTodoList}}`、`{{ todoListEnabled }}` 与改动边 `{{#if stateChanged.todoList}}` 使用，模型每轮都能看到最新清单。

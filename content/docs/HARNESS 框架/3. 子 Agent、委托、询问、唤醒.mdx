@@ -1,0 +1,98 @@
+---
+title: 子 Agent、委托、询问、唤醒
+---
+每种模式，都定义了至少一种子 Agent（或称智能体）。当用户使用某种模式时，便会由模式中指定的智能体来负责对接用户。
+
+![插件机制金字塔](</images/MTG-Harness 架构 v5-MTG-Harness 插件机制金字塔.svg> "插件机制金字塔")
+
+模式中可以包含多个智能体。比如：`code` 模式使用 `intent` 智能体负责与用户对接，另有 `explore`、`plan`、`engineer`、`verify` 等智能体，可以由子智能体进行调配。
+
+## 委托
+
+最基本的调度方式便是“委托”。
+> FFBox AI 中的调度方式是“交接”，他们的 Agent 之间是平行关系。而 MindTheGap 中的“委托”则是上下级关系。
+
+当 `mode.json` 中，对这个智能体启用了 `delegate` 工具，它便可以通过调用此工具进行委托。
+工具签名类似这样：
+```ts
+{
+	name: 'delegate',
+	access: 'read',
+	description: '把一个子任务委托给其他 Agent 执行。需要并行委托多个子任务时，请同时发起多个 delegate 调用。',
+	parameters: {
+		type: 'object',
+		properties: {
+			agentId: { type: 'string', description: '目标 Agent id（见「你可以委托的 Agent」清单）' },
+			task: { type: 'string', description: '自包含的任务说明：背景 / 范围 / 交付 / 约束' },
+			title: { type: 'string', description: '起一个简短标题（显示在会话列表里，7~18 字左右）' },
+		},
+		required: ['agentId', 'task', 'title'],
+	},
+	async execute(args, ctx) {
+		// ……
+	},
+}
+```
+
+对于大多数 harness 来说，子 Agent 将会显示在消息列表内部或是侧边栏，通过展开折叠块来看具体进展。
+
+**🐳MindTheGap-Harness 创新性地将子 Agent 与会话定义为一对一关系——当创建委托时，实际上是新建了一个平行的会话，当这个会话运行完成后，将会把结果回传到原会话中。**
+**这样设计的好处是：子会话的可操作性也开放给用户。用户可以随时干预子会话（比如插话）；子会话任务结束后，用户也可在这些消息的基础上继续提问！✨**
+> MindTheGap-Harness 是一个崇尚自由的 harness😝
+
+## 询问
+
+子 Agent 任务结束后，若父 Agent 对子 Agent 的某些实现细节或探查细节有疑问，可以随时唤起一次独立的 LLM 调用，对子 Agent 进行提问。
+*这个提问是只读的、一次性的，不会被记入对方的消息列表中*。
+✨**由于子 Agent 与会话是一对一机制，因此 LLM 可以向不是自己会话所属的会话发起询问（LLM 可以通过 list_conversations 获得最近对话的描述）**。这将有助于智能体从过往的会话中复用经验。
+
+当 `mode.json` 中，对这个智能体启用了 `ask_conversation` 工具，它便可以通过调用此工具进行委托。
+工具签名类似这样：
+```ts
+{
+	name: 'ask_conversation',
+	access: 'read',
+	description:
+		'向任意一个会话提问。你的提问不会被目标会话记入消息列表，因此若要多次提问，请完整地提出自包含的问题。',
+	parameters: {
+		type: 'object',
+		properties: {
+			conversationId: { type: 'string', description: '目标会话 id（见 list_conversations）' },
+			question: { type: 'string', description: '要问的问题' },
+		},
+		required: ['conversationId', 'question'],
+	},
+	async execute(args, ctx) {
+		// ……
+	},
+}
+```
+
+## 唤醒
+
+子 Agent 任务结束后，若父 Agent 希望让子 Agent 在现有的基础上继续进行任务，可以随时恢复子 Agent 的运行。
+✨**由于子 Agent 与会话是一对一机制，因此 LLM 可以向不是自己会话所属的会话发起唤醒（LLM 可以通过 list_conversations 获得最近对话的描述）**。这将有助于智能体从过往的会话中复用经验。
+
+当 `mode.json` 中，对这个智能体启用了 `resume_child` 工具，它便可以通过调用此工具进行委托。
+工具签名类似这样：
+```ts
+{
+	name: 'resume_child',
+	access: 'read',
+	description:
+		'恢复一个子 Agent，让它接着干：已结束的保留原消息历史，追加你的补充任务重新唤醒；' +
+		'被中断 / 挂起的基于已有工作记录继续。一次调用只恢复一个；正在运行（或在等用户回答）的子 Agent 不能恢复。',
+	parameters: {
+		type: 'object',
+		properties: {
+			agentInstanceId: { type: 'string', description: '目标子会话 ID 或子实例 ID' },
+			followUp: { type: 'string', description: '补充任务：要它接着做什么' },
+		},
+		required: ['agentInstanceId'],
+	},
+	async execute(args, ctx) {
+    // ……
+	},
+}
+```
+

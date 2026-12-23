@@ -1,0 +1,50 @@
+---
+title: Computer Use
+---
+| 工具 | 用途 | 级别 |
+|---|---|---|
+| `cu_script` | 执行一段键鼠脚本，末尾附截图 | `exec` |
+| `cu_window_list` | 列出可见窗口标题、句柄与屏幕位置 | `read` |
+| `cu_screenshot` | 截取带坐标网格的屏幕图 | `read` |
+
+> 本部分内容 60% 由 Hy4 flash 写作
+
+**目前仅支持 Windows。**
+
+基于 Windows API（键鼠事件经 `bun:ffi` 调用，截图使用全局 ffmpeg `gdigrab`），支持多屏与 DPI-aware 物理坐标。
+
+## 脚本化键鼠，而不是一个动作一个工具
+
+若将移动、点击、打字等拆成独立工具，模型容易逐个慢吞吞调用、忘记截图。故使用 `cu_script`：一次传入整段脚本，按顺序执行。
+该工具会在末尾进行一张截图 / 录屏（无论脚本是否写了 screenShot），随工具结果返回执行事件数与截图附件。
+
+```text
+screen 0                     # 切换后续坐标基准为主屏
+setActiveWindow "notepad"    # 把标题含 notepad 的窗口切前台
+mouseMove 100,100
+leftClick 1
+sleep 300
+textInput `Hello \`world\``  # 反引号包裹，内部反引号写 \`、反斜杠写 \\
+keyDown Ctrl
+keyPress A                   # 此时是 Ctrl+A
+keyUp Ctrl
+scroll -5
+screenShot 0,0,800,600       # 不写参数 = 截当前 screen 整屏
+```
+
+## 截图机制
+
+❕截图依靠全局 ffmpeg 进行。若系统中没有 ffmpeg，截图将不可用。
+
+Agent 可通过调用 `cu_screenshot` 进行截图，或是在 `cu_script` 工具中进行默认截图。
+
+*若模型支持视频输入，`cu_script` 中的截图将会被映射成录屏，内容包含从脚本开始一直到结束后 1s 的指定区域画面*
+
+*截图 / 录屏的分辨率是屏幕的逻辑分辨率。这往往比常规的多媒体分辨率高，这是因为屏幕画面通常会显示小文本，为确保模型能一次性看清而设计的逻辑*。
+
+MindTheGap-Harness 没有界面控件捕获机制，模型依靠截图上的逻辑坐标进行鼠标相关操作。LLM 通常难以估计截屏 / 录屏中某元素的坐标位置，故 MindTheGap-Harness 将另为截屏 / 录屏打上坐标网格（可由 Agent 关闭）。
+
+## 其他关键处理
+
+- **中文输入法**：单个 VK 按键会被输入法截获进候选窗而不上屏，因此 `textInput` 与无修饰键的单字符 `keyPress` 走 `KEYEVENTF_UNICODE`；带修饰键的组合键走 VK（输入法不拦组合键）。
+- **前台锁**：Windows 默认限制后台进程抢前台，这里用一次模拟 ALT 按下抬起配合 `SetForegroundWindow` 绕过。

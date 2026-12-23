@@ -1,0 +1,124 @@
+---
+title: 运行参数
+---
+> MindTheGap-Harness 是一个崇尚自由的 harness🙂‍↕️
+
+软件开发常常需要用到常量。绝大多数软件的常量是硬编码在软件中的，而本 harness 将大部分的"常量"设计为 `tunables` 机制，允许你进行调整。
+
+所有运行参数集中在 `settings.runtimeParams`，可在「设置 → 运行参数」里逐项调整。
+
+| 参数路径 | 中文名称 | 默认值 |
+| --- | --- | --- |
+| `llm.transientRetries` | 瞬时错误重试次数 | 4 |
+| `llm.transientBackoffMs` | 瞬时错误退避表 (ms) | [1500, 6000, 30000, 60000] |
+| `llm.emptyRetries` | 空壳响应重试次数 | 2 |
+| `llm.emptyBackoffMs` | 空壳响应退避表 (ms) | [1500, 1500] |
+| `llm.idleMs` | 空闲超时 (ms) | 180000 |
+| `llm.totalMs` | 总超时 (ms) | 900000 |
+| `tools.file.maxFileBytes` | 文本单次读取字节上限 | 8000000 |
+| `tools.file.defaultLimit` | 默认读取行数 | 200 |
+| `tools.file.maxLimit` | 最大读取行数 | 2000 |
+| `tools.file.maxLineChars` | 单行字符上限 | 500 |
+| `tools.file.maxReturnChars` | 单次返回字符上限 | 100000 |
+| `tools.file.defaultReturnChars` | 默认返回字符上限 | 20000 |
+| `tools.file.binDefaultLimit` | 二进制默认字节数 | 256 |
+| `tools.file.binMaxLimit` | 二进制最大字节数 | 4096 |
+| `tools.file.searchMaxFileBytes` | 搜索单文件字节上限 | 1000000 |
+| `tools.file.searchMaxResults` | 搜索最大结果数 | 50 |
+| `tools.file.searchMaxDepth` | 搜索最大递归深度 | 12 |
+| `tools.file.searchSkipDirs` | 搜索跳过目录名 | ["node_modules", ".git", "dist", "build", ".hutch", "artifacts", ".cottontail-tmp"] |
+| `tools.web.maxChars` | 抓取字符上限 | 20000 |
+| `tools.web.searchDefaultPages` | 搜索默认展开条数 | 3 |
+| `tools.web.searchMaxPages` | 搜索最大展开条数 | 10 |
+| `tools.web.searchPageChars` | 每页字符上限 | 4000 |
+| `tools.web.searchTotalChars` | 搜索总字符上限 | 24000 |
+| `tools.web.httpTimeoutMs` | HTTP 超时 (ms) | 20000 |
+| `tools.web.renderTimeoutMs` | 浏览器渲染超时 (ms) | 25000 |
+| `tools.web.engineTimeoutMs` | 搜索引擎超时 (ms) | 9000 |
+| `tools.web.maxDescChars` | 摘要截断字符 | 110 |
+| `tools.web.browserSkipBelowHtmlChars` | 短页面字符数上限 | 20000 |
+| `tools.web.browserRenderBelowTextChars` | 空壳实义字符下限 | 300 |
+| `tools.web.browserUserAgent` | 抓取 UA | MindTheGap-Harness/unknown-version |
+| `tools.background.maxOutput` | 最大输出字符 | 200000 |
+| `tools.background.startGraceMs` | 启动宽限窗口 (ms) | 1000 |
+| `tools.mcp.probeTimeoutMs` | 保活探测超时 (ms) | 2000 |
+| `tools.mcp.readyTimeoutMs` | 启动后就绪超时 (ms) | 5000 |
+| `tools.mcp.requestTimeoutMs` | 通用请求超时 (ms) | 15000 |
+| `tools.mcp.initializeTimeoutMs` | 初始化超时 (ms) | 10000 |
+| `tools.mcp.listToolsTimeoutMs` | 工具列表超时 (ms) | 20000 |
+| `tools.mcp.callToolTimeoutMs` | 工具调用超时 (ms) | 60000 |
+| `media.maxBytes.image` | 图片字节上限 | 20000000 |
+| `media.maxBytes.video` | 视频字节上限 | 500000000 |
+| `media.maxBytes.audio` | 音频字节上限 | 100000000 |
+| `tools.media.httpTimeoutMs` | 媒体网络抓取超时 (ms) | 20000 |
+| `compress.maxFieldChars` | 压缩字段字符上限 | 40000 |
+| `compress.minSummaryChars` | 压缩结果最少字符 | 24 |
+| `thunder.enabled` | 通用-启用"雷霆大思考"打断功能 | true |
+| `thunder.streamAnalyzeIntervalMs` | 流式-检测间隔 (ms) | 3000 |
+| `thunder.singleMinSignals` | 单消息-命中算法数量阈值 | 2 |
+| `thunder.windowChars` | 单消息-窗口大小（字符） | 1600 |
+| `thunder.overlapChars` | 单消息-窗口重叠（字符） | 0 |
+| `thunder.singleMessageMaxChars` | 单消息-最大长度（字符） | 30000 |
+| `thunder.crossMinSignals` | 跨消息-命中算法数量阈值 | 2 |
+| `thunder.messageTailChars` | 跨消息-单条尾部裁剪（字符） | 6000 |
+| `thunder.crossMessageCount` | 跨消息-最大长度（消息条数） | 180 |
+| `thunder.ngramN` | 通用-字典词条长度（n-gram n） | 6 |
+| `thunder.lz77Threshold` | LZ77-未压缩率阈值（小于即触发） | 0.22 |
+| `thunder.lz77Required` | LZ77-连续触发次数阈值 | 2 |
+| `thunder.deflateThreshold` | deflate-未压缩率阈值（小于即触发） | 0.2 |
+| `thunder.deflateRequired` | deflate-连续触发次数阈值 | 2 |
+| `thunder.adjacentThreshold` | 邻窗口余弦-阈值（大于即触发） | 0.95 |
+| `thunder.adjacentRequired` | 邻窗口余弦-连续触发次数阈值 | 2 |
+| `thunder.crossThreshold` | 跨窗口余弦-阈值（大于即触发） | 0.95 |
+| `thunder.crossMaxLag` | 跨窗口余弦-最大跨度（lag） | 12 |
+| `thunder.crossRequired` | 跨窗口余弦-累计触发次数阈值 | 5 |
+| `thunder.uniqueThreshold` | n-gram 唯一率-阈值（小于即触发） | 0.15 |
+| `thunder.uniqueRequired` | n-gram 唯一率-连续触发次数阈值 | 2 |
+| `thunder.sentenceRepeatThreshold` | 句级重复次数-阈值（大于即触发） | 3 |
+| `thunder.sentenceRepeatRequired` | 句级重复次数-触发次数阈值 | 1 |
+| `thunder.shortLineMinChars` | 短行忽略长度（字符） | 10 |
+| `thunder.collapseWhitespace` | 折叠空白 | true |
+| `group.maxRounds` | 默认最大圈数 | 8 |
+| `group.maxMaxRounds` | 圈数硬上限 | 50 |
+| `conversation.listLimit` | 近期会话总条数上限 | 8 |
+| `conversation.perEntryLimit` | 每个文件夹 / 讨论组条数上限 | 6 |
+| `conversation.recentTtlMs` | 近期会话缓存 (ms) | 30000 |
+| `storage.saveDebounceMs` | 设置 / 会话落盘防抖 (ms) | 700 |
+| `runner.streamCoalesceMs` | 流式增量合并窗口 (ms) | 50 |
+| `runner.lastCallTailPrompt` | 最后一轮提示词 | "轮数已经用尽，这是最后一次回复机会。别再发起任何工具调用，直接把已经做的事交代清楚：改了哪些文件、怎么验的（命令 + 关键输出）、还有哪些没做完或需要用户拍板的。" |
+| `runner.lastCallStripTools` | 收尾轮摘掉工具 | false |
+| `memory.enabled` | 通用-启用记忆机制 | true |
+| `memory.userWeight` | 取回-用户消息权重 | 1 |
+| `memory.reasoningWeight` | 取回-模型思考权重 | 1 |
+| `memory.assistantWeight` | 取回-模型正文权重 | 1 |
+| `memory.maxQueryChars` | 取回-单轮查询字符上限 | 20000 |
+| `memory.scanMinRelevance` | 取回-最低相关分 | 0.12 |
+| `memory.accumulateThreshold` | 取回-累计触发送出阈值 | 3 |
+| `memory.injectLimit` | 取回-单次新记忆送出条数 | 5 |
+| `memory.compressMemoryMode` | 取回-压缩后记忆处理 | "replay" |
+| `memory.memoryBankCapacity` | 存储-全局记忆库容量 | 1000 |
+| `memory.newStrength` | 新增-新记忆初始保留分 | 0.6 |
+| `memory.workedReinforce` | 新增-确认帮助强化系数 | 0.35 |
+| `memory.injectedReinforce` | 取回-实际送出强化系数 | 0.01 |
+| `memory.decayPerActiveDay` | 淘汰-每活跃日衰减量 | 0.01 |
+| `memory.pruneBelowStrength` | 淘汰-保留分阈值 | 0.05 |
+| `memory.pruneGraceDays` | 淘汰-新记忆宽限期（天） | 7 |
+| `summary.useUserPrompt` | 使用用户提示词逻辑 | true |
+| `summary.minLoops` | loop 数触发阈值 | 6 |
+| `summary.maxRuns` | 未总结 run 数阈值 | 8 |
+| `summary.timeoutMs` | 单次总结超时 (ms) | 90000 |
+| `summary.maxInputChars` | 总结输入首句上限 | 4000 |
+| `summary.maxTitleChars` | 标题字符上限 | 24 |
+| `summary.maxDescriptionChars` | 描述字符上限 | 200 |
+| `requestLog.enabled` | 启用请求日志 | true |
+| `requestLog.level` | 记录等级 | "default"（默认 / 仅输入 / 完整） |
+| `requestLog.dumpPayload` | 落盘完整 payload | false |
+| `requestLog.maxBytes` | 单文件轮转阈值 (字节) | 8000000 |
+| `copilot.cacheTtlSeconds` | — | 3600 |
+| `copilot.windowCapMessages` | — | 80 |
+| `copilot.windowCapTokens` | — | 80000 |
+| `copilot.windowWatermarkMessages` | — | 30 |
+| `copilot.windowWatermarkTokens` | — | 30000 |
+| `copilot.sendPeekTimeoutMs` | — | 10000 |
+| `copilot.peekMessageCount` | — | 6 |
+| `copilot.projectionMaxChars` | — | 1500 |
