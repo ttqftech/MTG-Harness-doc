@@ -1,0 +1,60 @@
+3:"$Sreact.fragment"
+4:I[85225,[],""]
+5:I[32749,[],""]
+a:"static/chunks/6497-1389ab508c3be4cf.js"
+b:"static/chunks/9949-8c1806899cfe2fd9.js"
+c:"static/chunks/95-7a8dcc6a3ab0779c.js"
+d:"static/chunks/7095-d0034d3c4e5b0983.js"
+e:"static/chunks/6919-4dec55be0ed10ee4.js"
+f:"static/chunks/app/docs/%5B%5B...slug%5D%5D/page-3830875c81abc320.js"
+10:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsPage"]
+11:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsTitle"]
+12:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsDescription"]
+13:"MarkdownCopyButton"
+14:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"$13"]
+15:"ViewOptionsPopover"
+16:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"$15"]
+17:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsBody"]
+18:I[42784,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"Heading"]
+19:I[71370,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"CodeBlock"]
+1a:I[71370,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"Pre"]
+30:"ViewportBoundary"
+31:I[67884,[],"$30"]
+32:"MetadataBoundary"
+33:I[67884,[],"$32"]
+34:"$Sreact.suspense"
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L10",null,{"toc":[{"depth":2,"url":"#存储","title":"存储"},{"depth":2,"url":"#新增与强化","title":"新增与强化"},{"depth":2,"url":"#淘汰","title":"淘汰"},{"depth":2,"url":"#取回","title":"取回"},{"depth":3,"url":"#扫描","title":"扫描"},{"depth":3,"url":"#积分","title":"积分"},{"depth":3,"url":"#送出","title":"送出"},{"depth":2,"url":"#展示和日志","title":"展示和日志"}],"children":[["$","$L11",null,{"children":"记忆"}],["$","$L12",null,{"className":"mb-0"}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L14",null,{"markdownUrl":"/llms.mdx/docs/HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86.md"}],["$","$L16",null,{"markdownUrl":"/llms.mdx/docs/HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86.md","githubUrl":"https://github.com/fuma-nama/fumadocs/blob/main/content/docs/HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86.mdx"}]]}],["$","$L17",null,{"children":[["$","p",null,{"children":"记忆机制，由 AI 旁路写入，通过 json 存储字段，并通过非 AI 检索算法随时匹配、找回，以系统提示方式呈现给会话。"}],"\n",["$","$L18",null,{"as":"h2","id":"存储","children":"存储"}],"\n",["$","p",null,{"children":"记忆存在于一个独立的 json 文件中，存储了 id、文件夹、内容、保留分（记忆强度）字段。它不是像 OpenClaw 那样的 .md 文件，也不会像 WorkBuddy 那样在工作目录中建记忆文件。"}],"\n",["$","$L18",null,{"as":"h2","id":"新增与强化","children":"新增与强化"}],"\n",["$","p",null,{"children":"记忆的新增分为自动写入、主动写入、手动写入。"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["自动写入由总结机制进行。会话总结功能将会每隔一段",["$","strong",null,{"children":"已完成的"}],"消息后被自动启动。辅助模型将读取消息列表，并被要求输出当前的会话标题、描述、记忆的新增与认可、是否有必要进行压缩。它可以新增记忆，也可以增强某一条记忆。"]}],"\n",["$","li",null,{"children":["主动写入由模型通过工具调用 summarize_conversation 工具触发自动写入。",["$","strong",null,{"children":"换句话说，模型并不会直接执行记忆，而是通过执行一次自动写入机制来记录记忆。"}]]}],"\n",["$","li",null,{"children":"手动写入是指用户手动在设置界面管理记忆。"}],"\n"]}],"\n",["$","p",null,{"children":["为了减少记忆被重复写入的情况，模板提示词中支持相关的变量，用于提醒 LLM 哪些记忆是已有的。",["$","br",null,{}],"\n","内置的 ",["$","code",null,{"children":"general"}]," 模式设计了这样的提示词："]}],"\n",["$","$L19",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":["$","$L1a",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"<span class=\"line\"><span>本阶段实际送出的记忆候选（memoryWorked 只能填写这里的 id）：</span></span>\n<span class=\"line\"><span>{{memoryCandidates}}</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>当前文件夹的全部已有记忆（只用于避免 writeMemory 重复，不能作为 memoryWorked 的 id 来源）：</span></span>\n<span class=\"line\"><span>{{folderMemories}}</span></span>"}}]}]}],"\n",["$","$L19",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":"$L1b"}],"\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d"]}]]}],null,"$L2e"]}],"p":"$@2f","v":null,"s":"$8"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L31",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$34",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"记忆"}],["$","meta","1",{"property":"og:title","content":"记忆"}],["$","meta","2",{"property":"og:image","content":"http://localhost:3000/og/docs/HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86/image.png"}],["$","meta","3",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","4",{"name":"twitter:title","content":"记忆"}],["$","meta","5",{"name":"twitter:image","content":"http://localhost:3000/og/docs/HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/10.%20%E8%AE%B0%E5%BF%86/image.png"}]]}]}],null]}],null]}],"p":"$@35","v":null,"s":"$8"}},"u":"$@36","b":"u5FBhjJ3-1PtaWnv3TaZQ"}
+37:I[67884,[],"OutletBoundary"]
+1b:["$","$L1a",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"<span class=\"line\"><span>- writeMemory：字符串数组。只写当前文件夹已有记忆中没有、且以后会话仍可能有用的事实、偏好、项目约定、教训或未完成背景；不要把已有条目换一种说法重复写入。每条必须自包含，写清项目 / 对象、结论与必要原因，不要写“如上”“刚才说的”。不要复述一次性闲聊、临时命令输出或过程细节。没有值得长期保留的内容就返回空数组。</span></span>\n<span class=\"line\"><span>- memoryWorked：字符串数组。只能从“本阶段实际送出的记忆候选”中选择 id；只有该记忆确实提供了有用事实、避免错误或指导了模型行为时才填写。若只是被模型忽略则不算帮助。没有则返回空数组。</span></span>"}}]}]
+1c:["$","p",null,{"children":"当记忆被送出，它将进行小幅强化；当记忆被总结模型标为“worked”，它将进行大幅强化。"}]
+1d:["$","$L18",null,{"as":"h2","id":"淘汰","children":"淘汰"}]
+1e:["$","p",null,{"children":"记忆的淘汰按活跃日的变化进行，每次发起会话时，检查一下最后一次执行记忆流逝的日期，如果日期变了（跨多天也只动一下），那就执行一次全员降低保留分（记忆强度）。"}]
+1f:["$","ul",null,{"children":["\n",["$","li",null,{"children":["当记忆强度低于 ",["$","code",null,{"children":"pruneBelowStrength"}],"，且超过了 ",["$","code",null,{"children":"pruneGraceDays"}]," 宽限期（默认 7 天），则删除记忆。"]}],"\n",["$","li",null,{"children":"最近 24 小时内强化过的条目当天跳过淘汰机制。"}],"\n",["$","li",null,{"children":["容量 ",["$","code",null,{"children":"memoryBankCapacity"}]," 超限，较低记忆强度的记忆将被删除。"]}],"\n"]}]
+20:["$","$L18",null,{"as":"h2","id":"取回","children":"取回"}]
+21:["$","p",null,{"children":["记忆的取回将在会话中随时进行。随着 LLM 工作的进行，它可以“逐渐回想起某些事情”，达到阈值后以系统消息的身份和 ",["$","code",null,{"children":"sendMemory.md"}]," 的提示词将记忆送出。",["$","br",null,{}],"\n","“逐渐回想起某些事情”的机制，通过扫描 + 积分 + 送出三个步骤完成。"]}]
+22:["$","p",null,{"children":["$","em",null,{"children":["记忆功能在运行参数中有一个全局开关。另外，",["$","code",null,{"children":"sendMemory.md"}]," 的存在性也是一个重要开关。若此文件为空或不存在，则完全不进行扫描、积分、送出。"]}]}]
+23:["$","$L18",null,{"as":"h3","id":"扫描","children":"扫描"}]
+24:["$","p",null,{"children":"记忆的扫描会在 agentLoop 的较早位置——拼装提示词前后进行。这个机制用于使用当前消息列表匹配合适的记忆。"}]
+25:["$","ul",null,{"children":["\n",["$","li",null,{"children":"当前消息：即【用户、思考、正文进行权重乘法后，从尾部开始裁掉太早的消息】。"}],"\n",["$","li",null,{"children":"检索算法：将 query 内容进行 NFKC 归一化、小写化；根据语言制作二元组 / 三元组，计算 IDF 权重，即查询覆盖率"}],"\n"]}]
+26:["$","p",null,{"children":"完成扫描后，将会得到一个得分表，表示哪些记忆与当前消息存在较强的文本相关性。"}]
+27:["$","$L18",null,{"as":"h3","id":"积分","children":"积分"}]
+28:["$","ol",null,{"children":["\n",["$","li",null,{"children":["扫描得到的",["$","strong",null,{"children":"得分"}],"表，将会用于累计",["$","strong",null,{"children":"积分"}],"表。"]}],"\n",["$","li",null,{"children":["当积分表中的记忆达到 ",["$","code",null,{"children":"accumulateThreshold"}]," 后将成为候选，按 ",["$","code",null,{"children":"injectLimit"}]," 限制后被立即送出。"]}],"\n",["$","li",null,{"children":"上下文压缩后，积分表会被清空。可在运行参数中选择这些已经送出过的记忆是否要一次性重新送出。"}],"\n"]}]
+29:["$","$L18",null,{"as":"h3","id":"送出","children":"送出"}]
+2a:["$","p",null,{"children":["记忆送出是一条独立的系统消息，在 ",["$","code",null,{"children":"sendMemory.md"}]," 中定义。内置的 ",["$","code",null,{"children":"general"}]," 模式给定了如下提示词："]}]
+2b:["$","$L19",null,{"className":"shiki shiki-themes github-light github-dark","style":{"--shiki-light":"#24292e","--shiki-dark":"#e1e4e8","--shiki-light-bg":"#fff","--shiki-dark-bg":"#24292e"},"tabIndex":"0","icon":"<svg viewBox=\"0 0 24 24\"><path d=\"M 6,1 C 4.354992,1 3,2.354992 3,4 v 16 c 0,1.645008 1.354992,3 3,3 h 12 c 1.645008,0 3,-1.354992 3,-3 V 8 7 A 1.0001,1.0001 0 0 0 20.707031,6.2929687 l -5,-5 A 1.0001,1.0001 0 0 0 15,1 h -1 z m 0,2 h 7 v 3 c 0,1.645008 1.354992,3 3,3 h 3 v 11 c 0,0.564129 -0.435871,1 -1,1 H 6 C 5.4358712,21 5,20.564129 5,20 V 4 C 5,3.4358712 5.4358712,3 6,3 Z M 15,3.4140625 18.585937,7 H 16 C 15.435871,7 15,6.5641288 15,6 Z\" fill=\"currentColor\" /></svg>","children":["$","$L1a",null,{"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"<span class=\"line\"><span>系统已找到过往会话中的相关记忆：</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>{{#each memories}}</span></span>\n<span class=\"line\"><span>- [{{id}} | {{date}}] {{content}}</span></span>\n<span class=\"line\"><span>{{/each}}</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>这条消息不是为了中断或改变你正在进行的工作，而是自动触发的记忆找回机制。若与本次会话无关请忽略；若其中事实已过时，以当前会话和实际检查结果为准。</span></span>"}}]}]}]
+2c:["$","$L18",null,{"as":"h2","id":"展示和日志","children":"展示和日志"}]
+2d:["$","ol",null,{"children":["\n",["$","li",null,{"children":"记忆取回的表象：取到记忆了→新回复的头上冒出来一条新的取回记忆提示。无论是重入还是首条消息，只要取回了，都会在 LLM 请求之前 insert 这条消息，无论是 ctx 还是 UI。"}],"\n",["$","li",null,{"children":["记忆的取回完全只跟过往的消息有关。用户在 LLM 块上看日志，看到的是",["$","strong",null,{"children":"由本次 run 触发的、吃过往 messages 所产生的积分变化（以及是否送出）"}],"。如果发生了送出，那么它上面那个新插入的系统块，它的记忆取回日志就是跟这个 LLM 块拿到的是一样的。"]}],"\n"]}]
+2e:["$","$L37",null,{"children":["$","$34",null,{"name":"Next.MetadataOutlet","children":"$@38"}]}]
+36:true
+8:300
+38:null
+8:C
+6:"$undefined"
+35:"$undefined"
+2f:"$undefined"

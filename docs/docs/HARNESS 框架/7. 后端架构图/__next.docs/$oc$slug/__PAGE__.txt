@@ -1,0 +1,38 @@
+3:"$Sreact.fragment"
+4:I[85225,[],""]
+5:I[32749,[],""]
+a:"static/chunks/6497-1389ab508c3be4cf.js"
+b:"static/chunks/9949-8c1806899cfe2fd9.js"
+c:"static/chunks/95-7a8dcc6a3ab0779c.js"
+d:"static/chunks/7095-d0034d3c4e5b0983.js"
+e:"static/chunks/6919-4dec55be0ed10ee4.js"
+f:"static/chunks/app/docs/%5B%5B...slug%5D%5D/page-3830875c81abc320.js"
+10:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsPage"]
+11:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsTitle"]
+12:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsDescription"]
+13:"MarkdownCopyButton"
+14:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"$13"]
+15:"ViewOptionsPopover"
+16:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"$15"]
+17:I[95019,["6497","$a","9949","$b","95","$c","7095","$d","6919","$e","7870","$f"],"DocsBody"]
+18:I[67884,[],"OutletBoundary"]
+19:"$Sreact.suspense"
+1c:"ViewportBoundary"
+1d:I[67884,[],"$1c"]
+1e:"MetadataBoundary"
+1f:I[67884,[],"$1e"]
+:HL["/_next/static/media/MTG-Harness 架构 v5-MTG-Harness 后端架构.fda812a8.svg","image"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L10",null,{"toc":[],"children":[["$","$L11",null,{"children":"后端架构图"}],["$","$L12",null,{"className":"mb-0"}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L14",null,{"markdownUrl":"/llms.mdx/docs/HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE.md"}],["$","$L16",null,{"markdownUrl":"/llms.mdx/docs/HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE.md","githubUrl":"https://github.com/fuma-nama/fumadocs/blob/main/content/docs/HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE.mdx"}]]}],["$","$L17",null,{"children":[["$","p",null,{"children":["此图展示了 MindTheGap-Harness 后端各个模块的协作运行方式。",["$","br",null,{}],"\n","由于此图非常大，agentLoop 主流程已经用特殊样式标出。您跟随图示指引即可了解 agentLoop 流程。"]}],"\n",["$","p",null,{"children":["$","span",null,{"className":"block my-4","children":[["$","img",null,{"src":"/_next/static/media/MTG-Harness 架构 v5-MTG-Harness 后端架构.fda812a8.svg","alt":"后端架构图","className":"rounded-lg not-prose"}],["$","span",null,{"className":"block mt-2 text-center text-sm text-fd-muted-foreground","children":"后端架构图"}]]}]}],"\n",["$","p",null,{"children":["$","em",null,{"children":"请珍惜这份纯手工打造的流程图吧🌚！"}]}],"\n",["$","p",null,{"children":"是的，后端架构图我可以手工画出来，因为这每一个模块都是由我进行设计的。但前端架构图，确实是难度太高，画不出来，只能画个简化版的……"}]]}]]}],null,["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$8"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"后端架构图"}],["$","meta","1",{"property":"og:title","content":"后端架构图"}],["$","meta","2",{"property":"og:image","content":"http://localhost:3000/og/docs/HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE/image.png"}],["$","meta","3",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","4",{"name":"twitter:title","content":"后端架构图"}],["$","meta","5",{"name":"twitter:image","content":"http://localhost:3000/og/docs/HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE/image.png"}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$8"}},"u":"$@21","b":"u5FBhjJ3-1PtaWnv3TaZQ"}
+1a:null
+21:true
+8:300
+8:C
+6:"$undefined"
+20:"$undefined"
+1b:"$undefined"
