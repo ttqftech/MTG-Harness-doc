@@ -1,6 +1,6 @@
-:HL["/_next/static/css/e4891055ffb18972.css","style"]
-:HL["/_next/static/css/fe633255d9754655.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/d733eafee94cf263.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/d6b63aea77d9489a.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E6%A1%86%E6%9E%B6/5.%20Copilot%EF%BC%88%E5%B0%8F%E5%8A%A9%E6%89%8B%EF%BC%89","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"b":"u5FBhjJ3-1PtaWnv3TaZQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"00IgudXMkQCooCq7FUEwt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

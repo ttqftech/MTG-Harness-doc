@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { basePath } from '@/lib/shared';
 
 export default function HomePage() {
   useEffect(() => {
     setTimeout(() => {
       console.log('跳转到文档首页');
-      window.location.href = '/docs';
+      window.location.href = `${basePath}/docs`;
     }, 0);
   }, []);
   return (

@@ -1,9 +1,9 @@
-:HL["/_next/static/css/e4891055ffb18972.css","style"]
-:HL["/_next/static/css/fe633255d9754655.css","style"]
-:HL["/_next/static/media/雷霆大思考正常示例.a102006d.png","image"]
-:HL["/_next/static/media/“雷霆大思考”检测台.34aef228.png","image"]
-:HL["/_next/static/media/雷霆大思考无需作动示例.867d930c.png","image"]
+:HL["/MTG-Harness-doc/_next/static/css/d733eafee94cf263.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/d6b63aea77d9489a.css","style"]
+:HL["/MTG-Harness-doc/_next/static/media/雷霆大思考正常示例.a102006d.png","image"]
+:HL["/MTG-Harness-doc/_next/static/media/“雷霆大思考”检测台.34aef228.png","image"]
+:HL["/MTG-Harness-doc/_next/static/media/雷霆大思考无需作动示例.867d930c.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%85%8D%E7%BD%AE/11.%20%E2%80%9C%E9%9B%B7%E9%9C%86%E5%A4%A7%E6%80%9D%E8%80%83%E2%80%9D%E6%8A%91%E5%88%B6","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"b":"u5FBhjJ3-1PtaWnv3TaZQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"00IgudXMkQCooCq7FUEwt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

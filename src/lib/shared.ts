@@ -1,6 +1,8 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'MindTheGap-Harness';
+// 与 next.config.mjs 的 basePath 保持一致；用于非框架托管的 URL（原生跳转、fetch、文本链接）
+export const basePath = process.env.NODE_ENV === 'production' ? '/MTG-Harness-doc' : '';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 

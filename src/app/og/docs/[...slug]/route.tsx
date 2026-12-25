@@ -20,6 +20,9 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
 export function generateStaticParams() {
   return source.getPages().map((page) => ({
     lang: page.locale,
-    slug: getPageImageUrl(page).segments.map((segment) => decodeURIComponent(segment)),
+    slug:
+      process.env.NODE_ENV === 'production'
+        ? getPageImageUrl(page).segments.map((segment) => decodeURIComponent(segment))
+        : getPageImageUrl(page).segments,
   }));
 }

@@ -1,9 +1,9 @@
-:HL["/_next/static/css/e4891055ffb18972.css","style"]
-:HL["/_next/static/css/fe633255d9754655.css","style"]
-:HL["/_next/static/media/柴犬求求.507b6a03.jpg","image"]
+:HL["/MTG-Harness-doc/_next/static/css/d733eafee94cf263.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/d6b63aea77d9489a.css","style"]
+:HL["/MTG-Harness-doc/_next/static/media/柴犬求求.507b6a03.jpg","image"]
 :HL["/images/可莉不知道哦.jpg","image"]
-:HL["/_next/static/media/我明白了我这就去办退学手续.86063ecc.jpg","image"]
+:HL["/MTG-Harness-doc/_next/static/media/我明白了我这就去办退学手续.86063ecc.jpg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E6%A1%86%E6%9E%B6/1.%20%E5%BA%8F%E8%A8%80","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"b":"u5FBhjJ3-1PtaWnv3TaZQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"00IgudXMkQCooCq7FUEwt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

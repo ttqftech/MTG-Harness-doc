@@ -46,8 +46,10 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
 export async function generateStaticParams() {
   // Fumadocs 生成的是 URI 编码后的 slug，静态导出会把它原样当磁盘目录名；
-  // 解码后再导出，才能与静态服务器「先解码 URL 再查文件」的行为一致。
+  // 仅生产构建解码，使目录名与静态服务器「先解码 URL 再查文件」的行为一致；
+  // dev 下保持编码形态，匹配 Next.js 对动态路由参数的要求。
   const params = await source.generateParams();
+  if (process.env.NODE_ENV !== 'production') return params;
   return params.map((item) => ({
     ...item,
     slug: item.slug?.map((segment) => decodeURIComponent(segment)),
