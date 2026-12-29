@@ -1,7 +1,6 @@
-:HL["/MTG-Harness-doc/_next/static/css/d733eafee94cf263.css","style"]
-:HL["/MTG-Harness-doc/_next/static/css/d6b63aea77d9489a.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/a0121ab096433844.css","style"]
 :HL["/MTG-Harness-doc/_next/static/media/MTG-Harness 架构 v5-MTG-Harness 后端架构.fda812a8.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E6%A1%86%E6%9E%B6/7.%20%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%E5%9B%BE","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"b":"00IgudXMkQCooCq7FUEwt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"EU3q1TKSndmyZ-Kz49_pU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

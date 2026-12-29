@@ -4,6 +4,8 @@
 
 一款自由的 harness🍃。
 
+<video src="/images/MTG 应用截图_libx264_crf18.mp4" autoPlay muted loop playsInline />
+
 ---
 
 故事从这里开始。

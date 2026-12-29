@@ -1,6 +1,22 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Mermaid } from '@/components/mdx/mermaid';
+import { basePath } from '@/lib/shared';
 import type { MDXComponents } from 'mdx/types';
+
+function resolveSrc(src: unknown): string | undefined {
+  function withBasePath(value: string): string {
+    if (!basePath) return value;
+    if (value === basePath || value.startsWith(`${basePath}/`)) return value;
+  
+    return `${basePath}${value}`;
+  }
+  const value = typeof src === 'string' ? src : (src as { src?: unknown } | undefined)?.src;
+
+  if (typeof value !== 'string') return;
+  if (!value.startsWith('/')) return value;
+
+  return withBasePath(value);
+}
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -9,10 +25,9 @@ export function getMDXComponents(components?: MDXComponents) {
     // 本地图片经 remark-image 处理后 src 可能是导入对象，取其中的 src 字段。
     // 图片语法里的 title 统一作为图注渲染：![alt](src "图注")
     img: ({ src, title, alt, ...props }) => {
-      const imageSrc = typeof src === 'string' ? src : (src as { src?: string })?.src;
       return (
         <span className="block my-4">
-          <img {...props} src={imageSrc} alt={alt} className="rounded-lg not-prose" />
+          <img {...props} src={resolveSrc(src)} alt={alt} className="rounded-lg not-prose" />
           {title && (
             <span className="block mt-2 text-center text-sm text-fd-muted-foreground">
               {title}
@@ -21,6 +36,8 @@ export function getMDXComponents(components?: MDXComponents) {
         </span>
       );
     },
+    video: ({ src, ...props }) => <video {...props} src={resolveSrc(src)} />,
+    source: ({ src, ...props }) => <source {...props} src={resolveSrc(src)} />,
     ...components,
     Mermaid,
   } satisfies MDXComponents;

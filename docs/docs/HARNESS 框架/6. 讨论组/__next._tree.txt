@@ -1,8 +1,7 @@
-:HL["/MTG-Harness-doc/_next/static/css/d733eafee94cf263.css","style"]
-:HL["/MTG-Harness-doc/_next/static/css/d6b63aea77d9489a.css","style"]
+:HL["/MTG-Harness-doc/_next/static/css/a0121ab096433844.css","style"]
 :HL["/MTG-Harness-doc/_next/static/media/讨论组时序图.2a911b45.svg","image"]
 :HL["/MTG-Harness-doc/_next/static/media/讨论组演示1.bd4faf13.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"HARNESS%20%E6%A1%86%E6%9E%B6/6.%20%E8%AE%A8%E8%AE%BA%E7%BB%84","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"b":"00IgudXMkQCooCq7FUEwt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"EU3q1TKSndmyZ-Kz49_pU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
