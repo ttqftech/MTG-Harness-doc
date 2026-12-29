@@ -4,7 +4,7 @@
 
 一款自由的 harness🍃。
 
-<video src="/images/MTG 应用截图_libx264_crf18.mp4" autoPlay muted loop playsInline />
+<video src={`${basePath}/images/MTG 应用截图_libx264_crf18.mp4`} autoPlay muted loop playsInline />
 
 ---
 
@@ -357,7 +357,7 @@ FFBox-UI 使用 lit 作为基础框架。该框架能将组件编译为 Web Comp
 也还请您时刻记住，我是做前端的。
 不要问我后端设计有怎样的体系，不要问我 nest.js、egg.js、数据库、PostgresSQL、分布式、微服务、docker、等等等等……
 
-<img src="/images/可莉不知道哦.jpg" className="w-1/3" />
+<img src={keli.src} className="w-1/3" />
 
 术业有专攻啊🆘！
 
